@@ -10,7 +10,52 @@
 
 **[Play the live app](#live-demo)**  ·  **[Architecture](#architecture)**  ·  **[How it works](#how-it-works)**
 
-<img src="assets/architecture.svg" alt="Twelve Months architecture: a deterministic engine orchestrating a roster of agents on Microsoft Foundry, grounded by Foundry IQ, with webtoon art" width="100%">
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Segoe UI, sans-serif","lineColor":"#c9a24a","primaryColor":"#1b1320","primaryTextColor":"#f5eef6","primaryBorderColor":"#3a2f44","clusterBkg":"#120c18","clusterBorder":"#e6b34d"}}}%%
+flowchart TD
+  subgraph CLIENT["CLIENT: vertical phone-native web"]
+    PICK["Pick a show<br/>type a vibe, the AI pitches a catalog"]
+    PLAY["Episode player<br/>webtoon scene, cliffhanger choices, previously + teaser"]
+    FIN["Season finale + judge panel<br/>recap, agent steps + citations"]
+  end
+  CS["Azure AI Content Safety<br/>screens the vibe and typed actions before any model call"]
+  subgraph API["API: FastAPI"]
+    EP["/api/catalog, /api/start, /api/choose, /api/session"]
+  end
+  subgraph ENGINE["DETERMINISTIC ENGINE: source of truth"]
+    LOOP["Turn loop: 12 months x 3 = 36 episodes<br/>threads, relationships, stakes; hook / teaser / previously<br/>owns the regeneration gate"]
+  end
+  subgraph AGENTS["AGENT ROSTER: Microsoft Foundry models (gpt-4.1-mini)"]
+    SR["Showrunner: writes the scene, voices everyone, cuts on a hook"]
+    CASTING["Casting: vibe to catalog; roles, secret, mystery, threads"]
+    CHARS["Characters: reason, remember you, react in role"]
+    CONT["Continuity keeper: reveals earned, no contradictions"]
+    DD["Drama Doctor: kills flat beats; the engine regenerates until it passes"]
+    RES["Resolver: turns your choice into consequences"]
+    CHRON["Chronicle: writes the season up"]
+  end
+  subgraph IQ["GROUNDING: Microsoft IQ"]
+    FIQ["Foundry IQ over Azure AI Search<br/>soap-craft corpus, indexed with text-embedding-3-small"]
+  end
+  subgraph ART["ART: runtime"]
+    IMG["Vertex Imagen<br/>expression sheets, show poster, location backgrounds (appearance + seed driven)"]
+  end
+  HOST["HOSTING + BUILDS<br/>Azure Container Apps (scale-to-zero); Container Registry + Container Instances (Kaniko) + Storage; self-hostable via Docker"]
+
+  CLIENT -->|player input| CS
+  CS -->|screened| API
+  API <-->|play / state + episode JSON| ENGINE
+  ENGINE <-->|orchestrate, gated content| AGENTS
+  AGENTS <-->|retrieve craft + cite| IQ
+  AGENTS -->|cast + scene art| ART
+  ART -->|images| CLIENT
+  HOST -.hosts.-> API
+
+  classDef rose fill:#241322,stroke:#ff5d8f,color:#f5eef6;
+  classDef gold fill:#1b1320,stroke:#e6b34d,color:#f5eef6;
+  class CS rose;
+  class SR,CASTING,DD,LOOP,FIQ gold;
+```
 
 
 Twelve Months turns the addictive vertical micro-drama format (think ReelShort or DramaBox) into something
@@ -47,32 +92,9 @@ The engine owns the rules; the models only propose content.
 
 ## Architecture
 
-```
-                         Player (vertical, phone-native web client)
-                                   |  vibe / choices            ^  episode + state (JSON)
-                                   v                            |
-                          +--------------------------------------------+
-                          |        FastAPI backend                     |
-                          |  /api/catalog  /api/start  /api/choose      |
-                          +--------------------+-----------------------+
-                                               | drives
-                          +--------------------v-----------------------+
-                          |        Deterministic engine                |
-                          |  36 episodes, acts, central secret,        |
-                          |  threads, stakes, hooks; regeneration gate |
-                          +--+-------------------+--------------------+-+
-                             | orchestrates      |                    |
-        +--------------------v---+   +-----------v----------+   +-----v---------------+
-        |  Agents on Microsoft   |   |   Foundry IQ         |   |  Vertex Imagen art  |
-        |  Foundry (gpt-4.1-mini)|   |  (Azure AI Search)   |   |  expression sheets, |
-        |  Showrunner            |<->|  soap-craft corpus,  |   |  poster, locations  |
-        |  casting + cast        |   |  grounded + cited    |   |  (seeded, on-style) |
-        |  Continuity keeper     |   +----------------------+   +---------------------+
-        |  Drama Doctor (critic) |
-        +------------------------+
-```
+The diagram at the top of this README shows the full architecture.
 
-A scalable, tracked version of this diagram is in [assets/architecture.svg](assets/architecture.svg).
+A static SVG version of this diagram is in [assets/architecture.svg](assets/architecture.svg).
 
 ## Tech Stack
 
