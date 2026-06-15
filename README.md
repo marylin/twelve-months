@@ -198,8 +198,8 @@ troubleshooting.
 
 - **App:** https://twelve-months-soap.icymeadow-d613161d.eastus2.azurecontainerapps.io (Azure Container Apps, scale-to-zero; the first request after idle takes a few seconds to wake).
 - **API docs:** https://twelve-months-soap.icymeadow-d613161d.eastus2.azurecontainerapps.io/docs
-- **Source repo:** _public at submission._
-- **Demo video:** _link to be added (<= 5 min)._
+- **Source repo:** https://github.com/marylin/twelve-months
+- **Demo video:** https://youtu.be/JWiwZbuCjNA
 
 ## How It Works
 
