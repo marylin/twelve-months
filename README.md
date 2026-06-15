@@ -10,7 +10,8 @@
 
 **[Play the live app](#live-demo)**  ·  **[Architecture](#architecture)**  ·  **[How it works](#how-it-works)**
 
-![Twelve Months architecture: a deterministic engine orchestrating a roster of agents on Microsoft Foundry, grounded by Foundry IQ, with webtoon art](assets/architecture.svg)
+<img src="assets/architecture.svg" alt="Twelve Months architecture: a deterministic engine orchestrating a roster of agents on Microsoft Foundry, grounded by Foundry IQ, with webtoon art" width="100%">
+
 
 Twelve Months turns the addictive vertical micro-drama format (think ReelShort or DramaBox) into something
 generative: you do not watch a fixed show, you author one. You type a vibe, an AI showrunner pitches a
