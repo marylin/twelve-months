@@ -1,0 +1,12 @@
+agent-framework
+azure-ai-projects>=2.0.0
+azure-identity
+azure-search-documents
+azure-ai-contentsafety
+openai
+streamlit
+fastapi
+uvicorn[standard]
+pydantic>=2
+python-dotenv
+pytest

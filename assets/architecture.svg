@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="900" viewBox="0 0 1260 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 30px; font-weight: 700; fill: #2A2230; }
+      .sub { font-size: 15px; fill: #7C7286; }
+      .lane { font-size: 13px; font-weight: 700; fill: #B23A78; letter-spacing: 1.5px; }
+      .box-t { font-size: 16.5px; font-weight: 700; fill: #2A2230; }
+      .box-d { font-size: 12.5px; fill: #5E5566; }
+      .pill { font-size: 12.5px; font-weight: 600; fill: #3A3340; }
+      .tag  { font-size: 11px; font-weight: 700; fill: #fff; }
+      .elabel { font-size: 11.5px; fill: #8C8296; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B79AC2"/>
+    </marker>
+  </defs>
+
+  <rect width="1260" height="900" fill="#FAF6FB"/>
+  <text x="60" y="56" class="title">Twelve Months</text>
+  <text x="60" y="80" class="sub">A multi-agent, Foundry-IQ-grounded interactive soap drama. Type a vibe, the AI invents your show, you play 36 cliffhanger episodes.</text>
+
+  <!-- CLIENT -->
+  <text x="60" y="124" class="lane">CLIENT  (vertical, phone-native web)</text>
+  <rect x="60" y="136" width="1140" height="96" rx="14" fill="#FFFFFF" stroke="#EBD9EE" stroke-width="1.5"/>
+  <rect x="80" y="154" width="330" height="60" rx="10" fill="#FBE9F2" stroke="#C2407A" stroke-width="1.5"/>
+  <text x="100" y="180" class="box-t">Pick a show</text>
+  <text x="100" y="200" class="box-d">Type a vibe; the AI pitches a catalog</text>
+  <rect x="430" y="154" width="380" height="60" rx="10" fill="#FBE9F2" stroke="#C2407A" stroke-width="1.5"/>
+  <text x="450" y="180" class="box-t">Episode player (webtoon scene)</text>
+  <text x="450" y="200" class="box-d">Character facing you with an expression; cliffhanger choices; previously / teaser</text>
+  <rect x="830" y="154" width="350" height="60" rx="10" fill="#F0ECFB" stroke="#6D3B9E" stroke-width="1.5"/>
+  <text x="850" y="180" class="box-t">Season finale + judge panel</text>
+  <text x="850" y="200" class="box-d">Recap card; agent steps + grounding citations</text>
+
+  <!-- API -->
+  <text x="60" y="276" class="lane">API  (FastAPI)</text>
+  <rect x="60" y="288" width="1140" height="62" rx="14" fill="#FFFFFF" stroke="#EBD9EE" stroke-width="1.5"/>
+  <rect x="90" y="302" width="252" height="34" rx="17" fill="#FBE9F2" stroke="#C2407A" stroke-width="1.2"/>
+  <text x="216" y="324" class="pill" text-anchor="middle">/api/catalog</text>
+  <rect x="360" y="302" width="252" height="34" rx="17" fill="#FBE9F2" stroke="#C2407A" stroke-width="1.2"/>
+  <text x="486" y="324" class="pill" text-anchor="middle">/api/start</text>
+  <rect x="630" y="302" width="252" height="34" rx="17" fill="#FBE9F2" stroke="#C2407A" stroke-width="1.2"/>
+  <text x="756" y="324" class="pill" text-anchor="middle">/api/choose</text>
+  <rect x="900" y="302" width="270" height="34" rx="17" fill="#FBE9F2" stroke="#C2407A" stroke-width="1.2"/>
+  <text x="1035" y="324" class="pill" text-anchor="middle">/api/session/{id}</text>
+
+  <!-- ENGINE -->
+  <text x="60" y="394" class="lane">DETERMINISTIC ENGINE  (source of truth)</text>
+  <rect x="60" y="406" width="1140" height="86" rx="14" fill="#FFFFFF" stroke="#EBD9EE" stroke-width="1.5"/>
+  <text x="84" y="436" class="box-t">Episode turn loop: 12 months x 3 beats = 36 episodes, acts + mid-season breaks, central secret + season mystery</text>
+  <text x="84" y="460" class="box-d">Plants and pays off recurring threads, tracks relationships + stakes, sets each episode's hook / teaser / "previously"</text>
+  <text x="84" y="481" class="box-d">Owns the rules and the regeneration gate; the agents only propose content</text>
+
+  <!-- AGENTS -->
+  <text x="60" y="536" class="lane">AGENT ROSTER  on Microsoft Foundry models (gpt-4.1-mini: strong = showrunner, fast = cast / continuity / critic)</text>
+  <rect x="60" y="548" width="760" height="222" rx="14" fill="#FFFFFF" stroke="#EBD9EE" stroke-width="1.5"/>
+  <rect x="80" y="566" width="350" height="54" rx="10" fill="#FBE9F2" stroke="#C2407A" stroke-width="1.4"/>
+  <text x="100" y="589" class="box-t">Showrunner  <tspan font-size="11" fill="#B23A78">[strong]</tspan></text>
+  <text x="100" y="609" class="box-d">Writes the episode scene, voices everyone, cuts on a hook</text>
+  <rect x="450" y="566" width="350" height="54" rx="10" fill="#FBE9F2" stroke="#C2407A" stroke-width="1.4"/>
+  <text x="470" y="589" class="box-t">Show pitch + season casting  <tspan font-size="11" fill="#B23A78">[strong]</tspan></text>
+  <text x="470" y="609" class="box-d">Vibe to catalog; roles, secret, mystery, threads</text>
+  <rect x="80" y="630" width="350" height="54" rx="10" fill="#EAF1F3" stroke="#3E7C8C" stroke-width="1.4"/>
+  <text x="100" y="653" class="box-t">Cast characters  <tspan font-size="11" fill="#3E7C8C">[fast]</tspan></text>
+  <text x="100" y="673" class="box-d">Each reasons, remembers you, reacts in role</text>
+  <rect x="450" y="630" width="350" height="54" rx="10" fill="#EAF1F3" stroke="#3E7C8C" stroke-width="1.4"/>
+  <text x="470" y="653" class="box-t">Continuity keeper  <tspan font-size="11" fill="#3E7C8C">[fast]</tspan></text>
+  <text x="470" y="673" class="box-d">Reveals must be earned; no contradictions</text>
+  <rect x="80" y="694" width="720" height="54" rx="10" fill="#FBF1DE" stroke="#D9A441" stroke-width="1.6"/>
+  <text x="100" y="717" class="box-t">Drama Doctor  <tspan font-size="11" fill="#B8861F">[fast]</tspan></text>
+  <text x="100" y="737" class="box-d">Rejects FLAT episodes (no stakes, no change, limp cliffhanger); the engine regenerates the beat until it passes</text>
+
+  <!-- GROUNDING + ART (right column) -->
+  <text x="850" y="536" class="lane">GROUNDING  (Microsoft IQ)</text>
+  <rect x="850" y="548" width="350" height="78" rx="14" fill="#EAF1F3" stroke="#3E7C8C" stroke-width="1.5"/>
+  <text x="872" y="578" class="box-t">Foundry IQ / Azure AI Search</text>
+  <text x="872" y="600" class="box-d">Soap-craft corpus; the showrunner and Drama</text>
+  <text x="872" y="617" class="box-d">Doctor query it so episodes escalate and hook</text>
+
+  <text x="850" y="660" class="lane">ART  (runtime)</text>
+  <rect x="850" y="672" width="350" height="96" rx="14" fill="#F0ECFB" stroke="#6D3B9E" stroke-width="1.5"/>
+  <text x="872" y="700" class="box-t">Webtoon / manhwa via Vertex Imagen</text>
+  <text x="872" y="722" class="box-d">Per-character expression sheet, show poster,</text>
+  <text x="872" y="739" class="box-d">location backgrounds; appearance-driven, seeded</text>
+  <text x="872" y="758" class="box-d">for a consistent cast across the season</text>
+
+  <!-- HOSTING -->
+  <text x="60" y="812" class="lane">HOSTING</text>
+  <rect x="60" y="824" width="1140" height="48" rx="12" fill="#FFFFFF" stroke="#EBD9EE" stroke-width="1.5"/>
+  <text x="84" y="853" class="box-d">Azure Container Apps (consumption, scale-to-zero), same subscription as the models + search  •  self-hostable via Docker  •  synthetic data only</text>
+
+  <!-- EDGES -->
+  <line x1="600" y1="232" x2="600" y2="288" class="edge" stroke="#B79AC2" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="610" y="266" class="elabel">play / state + episode (JSON)</text>
+  <line x1="486" y1="350" x2="486" y2="406" stroke="#B79AC2" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="486" y1="492" x2="486" y2="548" stroke="#B79AC2" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="496" y="524" class="elabel">orchestrate / proposed + gated content</text>
+  <line x1="820" y1="586" x2="850" y2="586" stroke="#B79AC2" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <line x1="820" y1="720" x2="850" y2="720" stroke="#B79AC2" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <path d="M1100 350 C1100 470, 1100 600, 1100 672" stroke="#B79AC2" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="1110" y="470" class="elabel">cast + scene art</text>
+</svg>

@@ -1,0 +1,28 @@
+# Keep the build context small and never bake secrets, the SA key, or local-only assets into the image.
+.git/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.playwright-mcp/
+
+# secrets and env (injected at runtime)
+.env
+.env.*
+dist/
+*gcp-sa-key*.json
+*service-account*.json
+
+# gitignored / local-only working dirs
+docs/
+video/
+mockups/
+media/
+data/renders/
+
+# not needed by the runtime
+tests/
+app.py
+scripts/
+*.md
